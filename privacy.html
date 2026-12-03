@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>이사핏 개인정보처리방침</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230284C7'/%3E%3Ctext x='32' y='46' font-family='-apple-system,Apple SD Gothic Neo,sans-serif' font-size='40' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%EC%9D%B4%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root{--ink:#191F28;--sub:#5B6472;--line:#E5E8EB;--blue:#0284C7;--bg:#F6F8FA}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.75;font-size:16px;-webkit-text-size-adjust:100%}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:28px 20px 22px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header .wrap{padding:0}
+  h1{font-size:24px;line-height:1.35;margin:0 0 8px;letter-spacing:-.02em}
+  .date{color:var(--sub);font-size:14px}
+  main{padding:28px 0 64px}
+  section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 20px 8px;margin:0 0 14px}
+  h2{font-size:17px;margin:0 0 10px;letter-spacing:-.01em}
+  p,li{color:#2B313B;font-size:15px}
+  p{margin:0 0 12px}
+  ul{margin:0 0 12px;padding-left:20px}
+  li{margin:0 0 6px}
+  .sum{background:#EAF6FD;border-color:#BEE3F8}
+  .sum p{margin:0 0 8px}
+  .badge{display:inline-block;background:var(--blue);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+  a{color:var(--blue);word-break:break-all}
+  footer{color:var(--sub);font-size:13px;text-align:center;padding:0 0 40px}
+  code{background:#F1F5F9;border-radius:6px;padding:1px 6px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>이사핏 개인정보처리방침</h1>
+    <div class="date">시행일 2026년 12월 3일</div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="sum">
+    <span class="badge">한 줄 요약</span>
+    <p>이사핏은 회원가입이 없고, 프로젝트·가구·평면도는 <b>이용자의 기기 안에만</b> 저장됩니다. 개발자는 이용자의 기록을 서버에 보관하지 않습니다.</p>
+    <p>평면도 자동 인식을 실행할 때만, 이용자가 고른 이미지가 방·치수 인식을 위해 외부 AI로 전송되며 분석 뒤 저장하지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>1. 수집하는 개인정보</h2>
+    <p>이사핏은 이름·전화번호·이메일·주소 같은 개인정보를 수집하지 않습니다. 회원가입, 로그인, 결제 기능이 없습니다.</p>
+    <ul>
+      <li>이용자가 입력한 이사 프로젝트 정보(단지명, 지역, 평형, 가구 치수·배치)는 기기 안에서만 처리됩니다.</li>
+      <li>광고·분석(트래픽 추적) 도구를 넣지 않았습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. 기기 안에 저장되는 정보</h2>
+    <p>다음 정보는 이용자의 브라우저 저장소(<code>localStorage</code>·<code>IndexedDB</code>)에 저장되며, 개발자 서버로 전송되지 않습니다.</p>
+    <ul>
+      <li>이사 프로젝트, 방·가구 배치, 여유 공간·반입 경로 설정</li>
+      <li>이용자가 올리거나 촬영한 평면도 사진과 방 이미지</li>
+      <li>중개사 모드에서 입력한 사무소명·담당자·연락처·코멘트(이용자가 직접 입력한 경우)</li>
+    </ul>
+    <p>이 정보는 앱 안에서 프로젝트를 삭제하거나, 브라우저/앱의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+  </section>
+
+  <section>
+    <h2>3. 외부로 전송되는 정보</h2>
+    <p>서비스 제공을 위해 아래 기능을 쓸 때만 필요한 정보가 전송됩니다.</p>
+    <ul>
+      <li><b>아파트 단지 검색</b>: 입력한 검색어와 지역명이 국토교통부 공공데이터(공공데이터포털) 조회를 위해 전송됩니다.</li>
+      <li><b>평면도 자동 인식</b>: 이용자가 <b>‘AI로 방 인식’</b>을 실행한 경우에만, 선택한 평면도 이미지가 Cloudflare를 거쳐 Google Gemini API로 전송되어 방 구분·치수 후보를 읽습니다. 이미지는 분석 응답에만 쓰이고 개발자나 Google이 별도로 보관하지 않습니다.</li>
+      <li><b>평면도 후보 검색</b>: 단지명·평형 검색어가 외부 이미지 검색(검색엔진)으로 전달됩니다.</li>
+      <li><b>접속 기록</b>: 웹 호스팅 사업자(Cloudflare)가 서비스 제공·보안을 위해 접속 IP, 브라우저 종류, 접속 시각을 일시적으로 기록할 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. 카메라·사진 접근</h2>
+    <p>평면도를 촬영하거나 사진에서 불러올 때만 기기의 카메라·사진 접근 권한을 사용합니다. 고른 이미지는 이용자의 기기 안에 저장되며, ‘AI로 방 인식’을 실행하지 않으면 외부로 전송되지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>5. 제3자 서비스로 이동하는 링크</h2>
+    <p>오늘의집 가구 검색, 네이버 검색(포장이사·사다리차 비교) 등 외부 사이트로 이동하는 링크가 있습니다. 이동한 사이트의 개인정보 처리에는 해당 사이트의 방침이 적용됩니다.</p>
+  </section>
+
+  <section>
+    <h2>6. 보관 기간과 삭제</h2>
+    <ul>
+      <li>기기 안의 기록: 이용자가 삭제할 때까지 기기에 남습니다. 앱 안에서 프로젝트를 삭제하거나, 사이트 데이터를 지우거나, 앱을 삭제하면 사라집니다.</li>
+      <li>서버에 보관하는 이용자 기록은 없습니다. 따라서 개발자에게 삭제를 요청할 별도의 서버 데이터가 없습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>7. 만 14세 미만 아동</h2>
+    <p>이사핏은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>8. 방침의 변경</h2>
+    <p>내용이 바뀌면 이 페이지에 변경 사항과 시행일을 게시합니다. 중요한 변경은 앱 안에서도 안내합니다.</p>
+  </section>
+
+  <section>
+    <h2>9. 문의처</h2>
+    <p>개인정보 처리에 관한 문의: <a href="mailto:jinha4826@gmail.com">jinha4826@gmail.com</a></p>
+    <p>앱 이름: 이사핏 · 웹 주소: <a href="https://isafit-kr.pages.dev/">https://isafit-kr.pages.dev</a></p>
+  </section>
+
+  <footer>© 2026 이사핏 · <a href="/">앱으로 돌아가기</a></footer>
+</main>
+</body>
+</html>

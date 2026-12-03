@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.isafit.app",
+      "sha256_cert_fingerprints": [
+        "F2:33:CA:76:B4:55:E7:33:12:80:73:69:1D:BF:BD:6D:3B:CC:85:25:B0:C9:8E:74:6F:3C:90:4D:90:85:52:F5"
+      ]
+    }
+  }
+]

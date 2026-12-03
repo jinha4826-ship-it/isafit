@@ -3,7 +3,8 @@
 집을 고르기 전에, 내 물건과 생활이 그 공간에 맞는지 미리 검증하는 **이사 의사결정 서비스**입니다.
 아파트 자동 검색 → 평면도 자동 확보 → 가구 배치 → 공간 적합성 분석(여유 공간·문·동선) → 이사 의사결정 리포트.
 
-- 라이브: https://jinha4826-ship-it.github.io/isafit/ (캐시 우회 `?v=...`)
+- 라이브: https://isafit-kr.pages.dev/ (캐시 우회 `?v=...`)
+- 안드로이드 앱(TWA): 패키지 `kr.isafit.app` — 같은 웹앱을 표시하며, Play 제출용 AAB는 `documents/isafit-android/`에 있습니다.
 
 ## 실행
 GitHub Pages에서 `main` 브랜치의 `/(root)`를 배포 대상으로 선택하면 됩니다. 빌드 과정 없이 `index.html` 하나로 작동합니다.
@@ -86,9 +87,9 @@ GitHub Pages에서 `main` 브랜치의 `/(root)`를 배포 대상으로 선택�
 ## 기술
 HTML, CSS, Vanilla JavaScript, Canvas 2D, localStorage + IndexedDB, Cloudflare Worker + Gemini Vision.
 
-## API (Cloudflare Worker `isafit-apartment-api`)
+## API (같은 출처 `/api` 프록시)
 
-앱은 `https://isafit-apartment-api.cba4826.workers.dev` 하나만 호출합니다(주소는 `index.html` 상수로 고정, 사용자 설정 없음).
+앱은 `index.html`의 `API_BASE = '/api'` 하나만 호출합니다. 실제 API 서버 주소는 Cloudflare Pages 프로젝트의 **환경 변수 `APT_UPSTREAM`(암호화된 secret)** 에만 두고, `functions/api/[[path]].js`가 서버에서 전달합니다. 저장소·브라우저에는 서버 주소나 계정 식별자가 남지 않습니다.
 
 | 엔드포인트 | 설명 |
 |---|---|
@@ -97,7 +98,7 @@ HTML, CSS, Vanilla JavaScript, Canvas 2D, localStorage + IndexedDB, Cloudflare W
 | `GET /image-proxy?url=...` | 외부 이미지 CORS 프록시(`format=json`이면 data URL) |
 | `POST /analyze-floorplan` | `{ imageBase64 \| imageUrl, mimeType, aptName }` → `{ hasExplicitDimensions, summary, rooms:[{name,w,d,estimated}], image:{dataUrl} }` |
 
-분석은 같은 계정의 `maeum-bingsan-ai` Worker `/analyze-floorplan`(v10, Gemini Vision)이 수행하고, 이 Worker는 **Service binding `AI_WORKER`** 로 호출합니다. (같은 계정 Worker를 HTTP로 부르면 Cloudflare `1042` 오류가 납니다.)
+분석은 별도 AI Worker의 `/analyze-floorplan`(Gemini Vision)이 수행하고, API Worker는 **Service binding `AI_WORKER`** 로 호출합니다. (같은 계정 Worker를 HTTP로 부르면 Cloudflare `1042` 오류가 납니다.)
 
 ### Worker secrets
 | 이름 | 용도 |
@@ -116,3 +117,14 @@ HTML, CSS, Vanilla JavaScript, Canvas 2D, localStorage + IndexedDB, Cloudflare W
 - 따라서 지금은 **키가 필요 없는 Bing 이미지 + DuckDuckGo 폴백**으로 동작합니다(비공식, 차단될 수 있음). 품질·안정성을 높이려면 NCP(네이버) 또는 Serper 같은 API 키를 secrets에 넣으면 코드 수정 없이 자동 전환됩니다.
 
 공식 단지 API: https://www.data.go.kr/data/15057332/openapi.do
+
+## PWA · 스토어 제출 파일 (2026-12-03 추가)
+| 파일 | 용도 |
+|---|---|
+| `manifest.json` | 앱 이름·아이콘(192/512/maskable)·standalone·start_url·스크린샷 |
+| `sw.js` | 오프라인 셸 캐시(네트워크 우선, 실패 시 캐시) |
+| `privacy.html` | Play Console 개인정보처리방침 URL (`https://isafit-kr.pages.dev/privacy.html`) |
+| `.well-known/assetlinks.json` | TWA 디지털 자산 연결(패키지 `kr.isafit.app`, 서명 키 SHA-256) |
+| `functions/api/[[path]].js` | `/api/*` → API 서버 프록시(주소는 Pages 환경변수 `APT_UPSTREAM`) |
+
+안드로이드 패키지·스토어 에셋·키 보관 위치는 `documents/isafit-android/README.md` 참고.

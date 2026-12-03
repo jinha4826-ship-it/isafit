@@ -1,0 +1,53 @@
+{
+  "id": "/",
+  "name": "이사핏 — 이사 전에 내 가구와 집이 맞는지 확인",
+  "short_name": "이사핏",
+  "description": "내 가구가 새집에 실제로 들어갈지, 문 여닫힘·동선·반입 경로까지 이사 전에 확인하는 이사 의사결정 앱",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/?src=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#F6F8FA",
+  "theme_color": "#0284C7",
+  "categories": ["lifestyle", "productivity", "utilities"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    {
+      "src": "/store/screenshot-1.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "평면도 위에 내 가구를 놓아 보기"
+    },
+    {
+      "src": "/store/screenshot-2.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "문 여닫힘·여유 공간 판정"
+    },
+    {
+      "src": "/store/screenshot-3.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "이사 의사결정 리포트"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "새 이사 프로젝트",
+      "short_name": "새 프로젝트",
+      "url": "/?action=new",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}
