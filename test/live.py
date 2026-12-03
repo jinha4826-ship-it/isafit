@@ -1,7 +1,7 @@
 import base64
 from playwright.sync_api import sync_playwright
 from quick import SEED, CHROME, OUT
-URL="https://jinha4826-ship-it.github.io/isafit/?v=ai13"
+URL="https://isafit-kr.pages.dev/?v=ai14"
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=CHROME,args=["--no-sandbox"])
     ctx=b.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,device_scale_factor=3,locale="ko-KR")
